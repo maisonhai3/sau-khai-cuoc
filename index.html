@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sau Khai Cuộc: học thế trận và chiếu hết cờ vua</title>
-<meta name="description" content="Khai cuộc xong rồi, đi gì nữa? Học 15 kỹ thuật thế trận và 19 mẫu chiếu hết trên bàn cờ 3D, có giọng đọc tiếng Việt. Miễn phí, không cần đăng ký.">
+<meta name="description" content="Khai cuộc xong rồi, đi gì nữa? Học 12 kỹ thuật thế trận và 19 mẫu chiếu hết trên bàn cờ 3D, mỗi ngày một thế cờ mới. Có giọng đọc tiếng Việt. Miễn phí, không cần đăng ký.">
 <link rel="canonical" href="https://maisonhai3.github.io/sau-khai-cuoc/">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Sau Khai Cuộc">
-<meta property="og:description" content="Khai cuộc xong rồi, đi gì nữa? Học 15 kỹ thuật thế trận và 19 mẫu chiếu hết trên bàn cờ 3D, có giọng đọc tiếng Việt. Miễn phí, không cần đăng ký.">
+<meta property="og:description" content="Khai cuộc xong rồi, đi gì nữa? Học 12 kỹ thuật thế trận và 19 mẫu chiếu hết trên bàn cờ 3D, mỗi ngày một thế cờ mới. Có giọng đọc tiếng Việt. Miễn phí, không cần đăng ký.">
 <meta property="og:url" content="https://maisonhai3.github.io/sau-khai-cuoc/">
 <meta property="og:image" content="https://maisonhai3.github.io/sau-khai-cuoc/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2433,7 +2435,7 @@ function plate(Q,full){const el=$('plate'),m=Q.games&&/^(.+?)–(.+), (.+) (\d{4
  el.innerHTML=king(true)+king(false);const ks=[...el.children],row=(i,t)=>{const p=document.createElement('span'),n=document.createElement('span');p.className='pl';n.textContent=t;p.append(ks[i],n);return p},at=document.createElement('span');at.className='at';at.textContent=`${m[3]}, ${m[4]}`;
  el.replaceChildren(row(0,m[1]),row(1,m[2]),at);el.classList.remove('in');void el.offsetWidth;el.classList.add('in');return true}
 let done={};try{done=JSON.parse(localStorage.getItem('posAtlas.v2')||'{}')||{}}catch(e){done={}}
-const keepDone=()=>{try{localStorage.setItem('posAtlas.v2',JSON.stringify(done))}catch(e){}};
+const keepDone=()=>{const id=LESSONS[lesson].k;setTimeout(()=>dispatchEvent(new CustomEvent('skc:solved',{detail:id})));try{localStorage.setItem('posAtlas.v2',JSON.stringify(done))}catch(e){}};
 const keyGroup=new T.Group();S.add(keyGroup);
 const focG=new T.Group();S.add(focG);let foc=[],focPulse=0,focAt=0;
 // a solid gold disc: nothing of the board shows through, so the gold stays gold on green, white and blue squares
@@ -2578,7 +2580,7 @@ const MATES=[{"k":"backRankMate","n":["Back-rank mate","Chiếu hết hàng cu�
 const ALLM=MATES.flatMap((p,i)=>p.p.map((z,j)=>({i,j,id:z.id})));
 let mp=0,mz=0,drill=false,mPhase='ask',mHint=0,mClean=true,mTok=0,mDone={};
 try{mDone=JSON.parse(localStorage.getItem('mateAtlas.v1')||'{}')||{}}catch(e){mDone={}}
-const keepMates=()=>{try{localStorage.setItem('mateAtlas.v1',JSON.stringify(mDone))}catch(e){}};
+const keepMates=()=>{const id=curM().id;setTimeout(()=>dispatchEvent(new CustomEvent('skc:solved',{detail:id})));try{localStorage.setItem('mateAtlas.v1',JSON.stringify(mDone))}catch(e){}};
 const curM=()=>MATES[mp].p[mz],sideName=c=>c==='w'?L('White','Trắng'):L('Black','Đen');
 const mateIn=()=>(curM().m.length+1)/2;
 const PNE={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'},PNV={p:'tốt',n:'mã',b:'tượng',r:'xe',q:'hậu',k:'vua'},PN=new Proxy({},{get:(_,k)=>(lang==='vi'?PNV:PNE)[k]});
@@ -2680,11 +2682,11 @@ function start(data){try{if(data&&data.mode==='mate'){mp=Math.max(0,Math.min(MAT
  if(flat)setFlat(true);fit();rebuild();refresh();if(data&&(data.mode==='pos'||data.mode==='mate')){setMode(data.mode);camC.az=camT.az}$('load').remove();canDraw=true;wake(1200)}
 window.claude?.hot?.snapshot?.(()=>({moves:mode!=='open'?[]:game.history(),flipped,mode,lesson,mp,mz,drill}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+window.__app={game,L,P2,LESSONS,MATES,ALLM,
+ openMate(i,j){if(busy)return false;drill=false;mp=i;mz=j;mode==='mate'?enterMate(i,j):setMode('mate');return true},
+ openLesson(i,g){if(busy)return false;lesson=i;if(mode!=='pos')setMode('pos');if(g||LESSONS[i].gi!==g)enterLesson(i,false,g);return true}};
 }
 </script>
-<script>
-/* Link từ clip mở thẳng đúng phần: #the-tran, #chieu-het */
-(()=>{const go=()=>{const b={'#the-tran':'mPos','#chieu-het':'mMate','#khai-cuoc':'mOpen'}[location.hash];if(b)document.getElementById(b).click()};addEventListener('hashchange',go);go()})();
-</script>
+<script src="extra.js"></script>
 </body>
 </html>
