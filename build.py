@@ -3,7 +3,7 @@
 App có bản mới: thay src/app.html, chạy `python build.py`. Nếu app đổi chỗ nào
 mà bản web dựa vào, script dừng và nói rõ chỗ đó, không tạo ra trang hỏng.
 """
-import pathlib, re
+import hashlib, pathlib, re
 ROOT = pathlib.Path(__file__).parent
 URL = "https://maisonhai3.github.io/sau-khai-cuoc/"
 s = (ROOT / "src/app.html").read_text(encoding="utf-8")
@@ -42,7 +42,9 @@ s = s[:at] + """window.__app={game,L,P2,LESSONS,MATES,ALLM,
  openLesson(i,g){if(busy)return false;lesson=i;if(mode!=='pos')setMode('pos');if(g||LESSONS[i].gi!==g)enterLesson(i,false,g);return true}};
 """ + s[at:]
 at = s.rindex("</body>")
-s = s[:at] + '<script src="extra.js"></script>\n' + s[at:]
+extra = (ROOT / "src/extra.js").read_text(encoding="utf-8")
+tag = hashlib.sha256(extra.encode()).hexdigest()[:8]      # đổi mã thì đổi địa chỉ, trình duyệt không dùng bản cũ đã lưu
+s = s[:at] + f'<script src="extra.js?v={tag}"></script>\n' + s[at:]
 (ROOT / "index.html").write_text(s, encoding="utf-8")
 (ROOT / "extra.js").write_text((ROOT / "src/extra.js").read_text(encoding="utf-8"), encoding="utf-8")
 print(f"{lessons} kỹ thuật, {mates} mẫu chiếu hết")
