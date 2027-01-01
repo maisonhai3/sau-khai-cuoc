@@ -1,6 +1,9 @@
 /* Phần riêng của bản web: "Thế cờ hôm nay", "Đi gì nữa?", link mở thẳng, đếm người quay lại.
    Để ở file riêng, nên khi app có bản mới chỉ cần thay src/app.html rồi chạy build.py. */
-{
+if (!window.__app) {                    // máy không có đồ họa 3D: nói rõ thay vì để người ta đợi mãi
+  const box = document.getElementById('load'), vi = document.documentElement.lang === 'vi';
+  if (box) box.textContent = vi ? 'Trình duyệt này chưa bật đồ họa 3D. Hãy mở trang bằng Chrome hoặc Safari.' : 'This browser has no 3D graphics. Please open the page in Chrome or Safari.';
+} else {
 const COUNTER = '';                     // tên tài khoản GoatCounter. Để trống thì không gửi gì đi đâu cả.
 const A = window.__app, $ = id => document.getElementById(id), L = A.L, P2 = A.P2;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } };
