@@ -4,11 +4,17 @@ if (!window.__app) {                    // máy không có đồ họa 3D: nói 
   const box = document.getElementById('load'), vi = document.documentElement.lang === 'vi';
   if (box) box.textContent = vi ? 'Trình duyệt này chưa bật đồ họa 3D. Hãy mở trang bằng Chrome hoặc Safari.' : 'This browser has no 3D graphics. Please open the page in Chrome or Safari.';
 } else {
-const COUNTER = '';                     // tên tài khoản GoatCounter. Để trống thì không gửi gì đi đâu cả.
+const COUNTER = 'maisonhai3';           // tên tài khoản GoatCounter. Để trống thì không gửi gì đi đâu cả.
 const A = window.__app, $ = id => document.getElementById(id), L = A.L, P2 = A.P2;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
-const track = name => { if (COUNTER) new Image().src = `https://${COUNTER}.goatcounter.com/count?e=true&p=${encodeURIComponent(name)}&rnd=${Math.random().toString(36).slice(2)}` };
+/* Máy của người làm app: mở #khong-dem một lần là không đếm nữa, #dem-lai để đếm lại. */
+if (location.hash === '#khong-dem') keep('skc.nocount', true);
+if (location.hash === '#dem-lai') keep('skc.nocount', false);
+const counting = COUNTER && location.hostname === 'maisonhai3.github.io' && !load('skc.nocount', false);
+const send = q => { if (counting) new Image().src = `https://${COUNTER}.goatcounter.com/count?${new URLSearchParams({ ...q, rnd: Math.random().toString(36).slice(2) })}` };
+const track = name => send({ p: name, t: name, e: 'true' });
+send({ p: location.pathname, t: document.title, r: document.referrer, q: location.search });   // một lượt mở app
 
 /* ---- ngày: theo giờ của người dùng ---- */
 const dayNo = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
